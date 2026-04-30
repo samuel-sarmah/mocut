@@ -1,0 +1,31 @@
+pre-commit:
+  commands:
+    backend-lint:
+      glob: "backend/**/*"
+      exclude: "backend/(node_modules|tmp|log|storage)/*"
+      run: cd backend && bundle exec rubocop {staged_files}
+      skip:
+        - merge
+        - rebase
+    frontend-lint:
+      glob: "frontend/**/*.{ts,tsx,js,jsx}"
+      exclude: "frontend/node_modules/*"
+      run: cd frontend && npx eslint {staged_files}
+      skip:
+        - merge
+        - rebase
+    frontend-typecheck:
+      glob: "frontend/**/*.ts"
+      exclude: "frontend/node_modules/*"
+      run: cd frontend && npx tsc --noEmit
+      skip:
+        - merge
+        - rebase
+
+commit-msg:
+  commands:
+    lint-commit:
+      run: npx commitlint --edit {1}
+      skip:
+        - merge
+        - rebase
