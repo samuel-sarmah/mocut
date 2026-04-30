@@ -1,5 +1,25 @@
 import type { FaqItem, GalleryImage, ProcessStep, TrustPillar } from '../types'
 
+export type LandingMetric = {
+  value: string
+  label: string
+}
+
+export type ExperienceCard = {
+  eyebrow: string
+  title: string
+  body: string
+  image: string
+  imageAlt: string
+}
+
+export type InterfacePreview = {
+  eyebrow: string
+  title: string
+  body: string
+  points: string[]
+}
+
 export const proofPoints = [
   'No public barber directory or profile marketplace',
   'Owner-controlled appointment reassignment and future offboarding path',
@@ -175,5 +195,65 @@ export const shopGallery: GalleryImage[] = [
     src: 'https://images.unsplash.com/photo-1562004760-aceed7bb0fe3?auto=format&fit=crop&w=1000&q=80',
     alt: 'Barber team collaboration in the shop workspace.',
     category: 'shop',
+  },
+]
+
+export const landingMetrics: LandingMetric[] = [
+  {
+    value: '2 min',
+    label: 'for a client to choose a service and send a request',
+  },
+  {
+    value: '2 views',
+    label: 'one for guests, one for staff with narrower access',
+  },
+  {
+    value: '0 profiles',
+    label: 'no public barber marketplace or personal inbox sprawl',
+  },
+]
+
+export const experienceCards: ExperienceCard[] = [
+  {
+    eyebrow: 'Guest view',
+    title: 'The guest lands on outcomes, pricing, and real shop atmosphere.',
+    body: 'Style imagery, service cards, and a single booking action replace the long explanation-first approach.',
+    image: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=80',
+    imageAlt: 'Client with a fresh haircut seated in a bright barbershop mirror station.',
+  },
+  {
+    eyebrow: 'Shop control',
+    title: 'Assignment stays behind the curtain so the shop keeps operating leverage.',
+    body: 'Clients ask for a service and time. SafeCut routes the request through the business instead of turning staff into public listings.',
+    image: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1200&q=80',
+    imageAlt: 'Barbershop team coordinating appointments near the front desk.',
+  },
+  {
+    eyebrow: 'Shift access',
+    title: 'Barbers open a minimal schedule, owners open the full operating layer.',
+    body: 'The same platform powers both sides, but the surfaces are tuned to the responsibility of each role.',
+    image: 'https://images.unsplash.com/photo-1622037022022-61c960bfb2d0?auto=format&fit=crop&w=1200&q=80',
+    imageAlt: 'Professional barber checking same-day appointments on a tablet.',
+  },
+]
+
+export const interfacePreviews: InterfacePreview[] = [
+  {
+    eyebrow: 'Booking request',
+    title: 'Clients choose the visit, not the individual staff member.',
+    body: 'The front door feels consumer-grade while keeping the business in charge of staffing and follow-up.',
+    points: ['service-first selection', 'clear starting price', 'shop-owned confirmation flow'],
+  },
+  {
+    eyebrow: 'Owner console',
+    title: 'The owner sees the whole schedule, contact trail, and service mix.',
+    body: 'Revenue visibility and reassignment stay anchored to the shop account where they belong.',
+    points: ['full client details', 'calendar oversight', 'assignment control'],
+  },
+  {
+    eyebrow: 'Barber shift view',
+    title: 'Barbers open only the slice required to deliver today’s work.',
+    body: 'Same-day service, time, and status are visible without exposing the entire client record.',
+    points: ['first name only', 'service and status', 'no cross-staff directory'],
   },
 ]
